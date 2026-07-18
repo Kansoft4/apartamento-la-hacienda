@@ -34,6 +34,8 @@ No abras `index.html` con doble clic (`file://`) — usa siempre un servidor loc
 
 ## Datos ya configurados
 
+- **Publicado en**: https://kansoft4.github.io/apartamento-la-hacienda/ (GitHub Pages, rama `main`, raíz). El canonical, Open Graph y JSON-LD ya apuntan a esa URL.
+
 - **WhatsApp**: `573107638296` (Sally) en los 5 llamados a la acción — barra superior, portada, banda del tour, cierre y botón flotante. Si cambia, busca `573107638296` en `index.html`.
 - **Contacto visible**: "Te atiende Sally · +57 310 763 8296" en el cierre.
 - **Tour 3D**: Matterport `ePz9Rm7s9eg` embebido en la banda del tour. Para cambiarlo, reemplaza el `?m=` del `<iframe>` en `index.html`. (No usa `play=1` a propósito: muestra la portada con botón de reproducir y no consume datos hasta que lo tocan.)
@@ -44,9 +46,8 @@ No abras `index.html` con doble clic (`file://`) — usa siempre un servidor loc
 |---|---|---|
 | `[UBICACIÓN/MAPA]` | Comentario sobre el iframe de Google Maps | Ajusta el `q=` con la dirección exacta cuando se autorice |
 | `[PUNTOS_DE_REFERENCIA]` | Comentario en "El barrio" | Opcional: 2-3 referencias reales cercanas |
-| `[URL_SITIO_PUBLICADO]` | `<head>`: canonical, OG, Twitter, JSON-LD | URL final tras publicar. **Clave para WhatsApp**: `og:image` debe ser URL absoluta |
 
-Tip: `grep -rn "UBICACIÓN/MAPA\|PUNTOS_DE_REFERENCIA\|URL_SITIO_PUBLICADO" .`
+Tip: `grep -rn "UBICACIÓN/MAPA\|PUNTOS_DE_REFERENCIA" .`
 
 ## Nota sobre caché
 
@@ -54,7 +55,7 @@ Los enlaces a `css/styles.css` y `js/main.js` llevan `?v=N`. Si editas esos arch
 
 ## Despliegue
 
-El sitio no necesita build: arrastra la carpeta `web/` a Netlify/Vercel, o sube su contenido a GitHub Pages. Después de publicar, completa `[URL_SITIO_PUBLICADO]` en `index.html`.
+Ya está desplegado en GitHub Pages (repo `Kansoft4/apartamento-la-hacienda`, rama `main`, raíz): cada `git push` a `main` republica el sitio solo. Si algún día se muda a dominio propio o a Netlify/Vercel, actualiza el canonical/OG en `index.html` con la URL nueva.
 
 ## Notas técnicas
 
