@@ -1,0 +1,391 @@
+/*
+  Apartamento en La Hacienda — Cali
+  Concepto: la página es una visita guiada al apartamento, parada por parada.
+  Paleta tomada de los muebles reales de las fotos: turquesa (sillas de la sala)
+  y naranja (sofá del estar) sobre papel cálido y tinta.
+  CSS puro, sin frameworks. Mobile-first.
+*/
+
+/* ---------- Tokens ---------- */
+:root {
+  --paper: #FBF8F3;      /* fondo general, papel cálido */
+  --ink: #181511;        /* texto principal */
+  --ink-60: rgba(24, 21, 17, .64);
+  --teal: #1F8A8C;       /* turquesa de las sillas — solo display/grande */
+  --teal-deep: #116266;  /* turquesa para texto pequeño (AA) */
+  --orange: #E4551C;     /* naranja del sofá — solo display/grande */
+  --orange-deep: #B23F0F;/* naranja para texto pequeño (AA) */
+  --sand: #F0E9DC;       /* banda arena */
+  --line: rgba(24, 21, 17, .16);
+
+  --font-display: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+  --font-text: 'Instrument Sans', system-ui, sans-serif;
+
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --max: 1280px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 { margin: 0; }
+
+p { margin: 0 0 1rem; }
+
+a { color: inherit; }
+
+/* Foco visible: doble anillo, legible sobre cualquier fondo */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+  border-radius: 6px;
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--ink); color: var(--paper);
+  padding: .7rem 1.2rem; border-radius: 999px;
+  text-decoration: none; transition: top .2s ease;
+}
+.skip:focus { top: 1rem; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--pad); }
+
+/* ---------- Tipografía display ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: .96;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.kicker {
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  margin: 0 0 1.1rem;
+}
+
+/* ---------- Barra superior (sin logo, solo ubicación + CTA) ---------- */
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.bar-in {
+  max-width: var(--max); margin: 0 auto; padding-inline: var(--pad);
+  height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.bar-loc {
+  font-weight: 600; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bar-loc em { font-style: normal; color: var(--orange-deep); }
+/* En pantallas pequeñas la barra muestra solo la ubicación */
+.solo-md { display: none; }
+@media (min-width: 560px) { .solo-md { display: inline; } }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font-text); font-weight: 600; font-size: 1rem;
+  padding: .95rem 1.6rem; border-radius: 999px; border: 0;
+  text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.btn:hover { background: #000; transform: translateY(-1px); }
+.btn.small { padding: .55rem 1.05rem; font-size: .875rem; }
+.btn.ghost {
+  background: transparent; color: var(--ink);
+  border: 1.5px solid var(--ink);
+}
+.btn.ghost:hover { background: rgba(24,21,17,.06); }
+.btn.on-dark { background: var(--paper); color: var(--ink); }
+.btn.on-dark:hover { background: #fff; }
+.btn svg { flex: none; }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: 56px; }
+.hero-grid { display: grid; }
+.hero-copy { padding: clamp(2.2rem, 6vw, 4.5rem) 0 clamp(2rem, 5vw, 3.5rem); }
+.hero h1 {
+  font-size: clamp(2.9rem, 9.5vw, 6.2rem);
+  margin: 0 0 1.4rem;
+}
+.hero h1 .luz { color: var(--orange); }
+.hero-sub {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: var(--ink-60); max-width: 34rem; margin-bottom: 1.8rem;
+}
+.hero-precio {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.35rem, 2.6vw, 1.8rem); letter-spacing: -0.01em;
+  margin-bottom: .4rem;
+}
+.hero-precio small {
+  font-family: var(--font-text); font-weight: 500; font-size: .9rem;
+  color: var(--ink-60); letter-spacing: 0;
+}
+.hero-admin { font-size: .9rem; color: var(--ink-60); margin-bottom: 2rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.1rem; }
+.hero-nota { font-size: .85rem; color: var(--ink-60); }
+
+.hero-media { position: relative; }
+.hero-media img {
+  width: 100%; height: min(62vh, 560px); object-fit: cover; object-position: center 34%;
+  border-radius: 10px;
+}
+/* Etiqueta de datos sobre la foto — reemplaza la "fila de specs" clásica */
+.hero-tag {
+  position: absolute; left: .9rem; bottom: .9rem;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-display); font-weight: 700; font-size: .95rem;
+  padding: .55rem .9rem; border-radius: 8px;
+  box-shadow: 0 10px 24px -12px rgba(24,21,17,.4);
+}
+.hero-tag span { color: var(--teal-deep); }
+
+@media (min-width: 880px) {
+  .hero-grid { grid-template-columns: 1.05fr .95fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .hero-copy { padding-block: clamp(4rem, 9vh, 7rem); }
+  .hero-media img { height: min(78vh, 720px); }
+}
+
+/* ---------- Banda tour 360 (alta en la página, con el 3D embebido) ---------- */
+.tour {
+  background: var(--ink); color: var(--paper);
+  padding: clamp(2.6rem, 6vw, 4.5rem) 0;
+}
+.tour-top {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between;
+  gap: 1rem 1.5rem; margin-bottom: clamp(1.4rem, 3vw, 2rem);
+}
+.tour h2 { font-size: clamp(1.7rem, 4.2vw, 2.8rem); max-width: 15ch; }
+.tour h2 .g360 { color: var(--teal); }
+.tour-aside { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; }
+.tour-nota { font-size: .85rem; color: rgba(251,248,243,.6); }
+/* Marco del recorrido 3D: 16:9 responsivo */
+.tour-frame {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: 12px; overflow: hidden; background: #000;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.7);
+}
+.tour-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 560px) { .tour-frame { aspect-ratio: 4 / 3; } }
+
+/* ---------- El recorrido = galería numerada (compacta, image-forward) ---------- */
+/* padding-block (no el shorthand "padding"): esta clase convive con .wrap
+   y el shorthand le borraría el padding lateral */
+.recorrido-head { padding-block: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 4vw, 2.6rem); }
+.recorrido-head h2 { font-size: clamp(2.1rem, 6vw, 3.6rem); max-width: 18ch; }
+.recorrido-head p { color: var(--ink-60); max-width: 36rem; margin-top: 1rem; }
+
+.galeria {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: .6rem;
+}
+@media (min-width: 720px) {
+  .galeria { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+}
+
+.foto {
+  position: relative; margin: 0; border-radius: 10px; overflow: hidden;
+  display: block; background: var(--sand);
+}
+/* width definido (columna del grid) + aspect-ratio => la altura se calcula
+   sola; NO poner height ni el atributo height gana y rompe el aspect-ratio */
+.foto img {
+  display: block; width: 100%; height: auto;
+  aspect-ratio: 3 / 4; object-fit: cover; object-position: center 60%;
+  transition: transform .6s ease;
+}
+.foto:hover img, .foto:focus-visible img { transform: scale(1.05); }
+/* Foto destacada (la sala): ocupa toda la fila y va apaisada */
+.foto-wide { grid-column: 1 / -1; }
+.foto-wide img { aspect-ratio: 16 / 10; object-position: center 62%; }
+@media (min-width: 720px) {
+  .foto-wide img { aspect-ratio: 21 / 9; }
+}
+
+/* Número + nombre sobre la foto */
+.foto-num {
+  position: absolute; top: .6rem; left: .6rem; z-index: 2;
+  font-family: var(--font-display); font-weight: 800; font-size: .82rem;
+  color: var(--paper); background: rgba(24,21,17,.55);
+  padding: .15rem .5rem; border-radius: 999px; letter-spacing: .02em;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.foto-cap {
+  position: absolute; inset: auto 0 0 0; z-index: 2;
+  padding: 2.4rem .8rem .7rem;
+  background: linear-gradient(transparent, rgba(24,21,17,.35) 40%, rgba(24,21,17,.85));
+  color: var(--paper);
+}
+.foto-cap b {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1rem, 2.4vw, 1.35rem); letter-spacing: -0.01em; display: block;
+}
+.foto-cap span { font-size: .82rem; color: rgba(251,248,243,.82); }
+/* Pista de "ampliar" al pasar el mouse */
+.foto::after {
+  content: '⤢'; position: absolute; top: .5rem; right: .6rem; z-index: 2;
+  width: 1.7rem; height: 1.7rem; display: grid; place-items: center;
+  background: rgba(24,21,17,.55); color: var(--paper); border-radius: 999px;
+  font-size: .9rem; opacity: 0; transition: opacity .25s ease;
+}
+.foto:hover::after { opacity: 1; }
+
+/* "También incluye" — datos restantes, integrados */
+.incluye {
+  background: var(--sand);
+  border-radius: 12px;
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  margin-top: clamp(1.6rem, 4vw, 2.4rem);
+  margin-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+.incluye .kicker { margin-bottom: .8rem; }
+.incluye-lista {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.15rem, 2.8vw, 1.8rem); letter-spacing: -0.01em;
+  line-height: 1.35; margin: 0;
+}
+.incluye-lista .dot { color: var(--orange); }
+
+/* ---------- Precio (banda declaración, no tarjeta) ---------- */
+.precio {
+  background: var(--ink); color: var(--paper);
+  padding: clamp(3.5rem, 9vw, 6.5rem) 0;
+  text-align: left;
+}
+.precio .kicker { color: rgba(251,248,243,.55); }
+.precio-valor {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(3rem, 11vw, 7.5rem); line-height: .95; letter-spacing: -0.03em;
+  margin: 0 0 .6rem;
+}
+.precio-valor .cop { color: var(--orange); }
+.precio-meta { color: rgba(251,248,243,.72); font-size: 1.05rem; margin-bottom: 0; }
+.precio-meta strong { color: var(--paper); font-weight: 600; }
+
+/* ---------- La unidad (marquesina de amenidades) ---------- */
+.unidad { padding: clamp(4rem, 9vw, 7rem) 0 0; }
+.unidad-head h2 { font-size: clamp(2rem, 5.5vw, 3.4rem); }
+.unidad-head p { color: var(--ink-60); margin-top: 1rem; max-width: 34rem; }
+
+.cinta {
+  margin-top: clamp(1.8rem, 4vw, 2.8rem);
+  border-block: 1.5px solid var(--ink);
+  overflow: hidden; white-space: nowrap;
+  padding-block: .9rem;
+}
+.cinta-track {
+  display: inline-block;
+  animation: cinta 28s linear infinite;
+}
+.cinta span {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.3rem, 3.2vw, 2.1rem); letter-spacing: -0.01em;
+}
+.cinta .dot { color: var(--teal); margin-inline: .55em; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* ---------- Barrio / mapa ---------- */
+.barrio { padding: clamp(4rem, 9vw, 7rem) 0; }
+.barrio-grid { display: grid; gap: 2rem; }
+.barrio h2 { font-size: clamp(2rem, 5.5vw, 3.4rem); margin-bottom: 1.1rem; }
+.barrio p { color: var(--ink-60); max-width: 32rem; }
+.barrio-nota { font-size: .9rem; }
+.mapa {
+  border: 1.5px solid var(--ink); border-radius: 10px; overflow: hidden;
+  aspect-ratio: 4 / 3; background: var(--sand);
+}
+.mapa iframe { width: 100%; height: 100%; border: 0; }
+@media (min-width: 880px) {
+  .barrio-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 6vw, 5rem); }
+}
+
+/* ---------- Cierre ---------- */
+.cierre {
+  border-top: 1.5px solid var(--ink);
+  padding: clamp(4rem, 10vw, 7.5rem) 0;
+  text-align: center;
+}
+.cierre h2 { font-size: clamp(2.6rem, 8vw, 5.5rem); margin-bottom: 1.2rem; }
+.cierre h2 .q { color: var(--teal); }
+.cierre p { color: var(--ink-60); max-width: 30rem; margin: 0 auto 2rem; }
+.cierre-contacto { margin-top: 1.4rem; font-size: .95rem; color: var(--ink-60); }
+.cierre-contacto strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Footer ---------- */
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 5.5rem; /* espacio extra para no chocar con el botón flotante */
+  font-size: .8rem; color: var(--ink-60);
+}
+.footer .wrap { display: grid; gap: .5rem; }
+.footer p { margin: 0; }
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.fab {
+  position: fixed; right: 1.05rem; bottom: 1.05rem; z-index: 60;
+  width: 3.4rem; height: 3.4rem; border-radius: 999px;
+  background: var(--ink); color: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 14px 30px -12px rgba(24,21,17,.5);
+  transition: transform .2s ease;
+}
+.fab:hover { transform: scale(1.06); }
+.fab::before {
+  content: ''; position: absolute; inset: 0; border-radius: 999px;
+  background: var(--teal);
+  animation: pulso 2.8s ease-out infinite; z-index: -1;
+}
+@keyframes pulso {
+  0% { transform: scale(1); opacity: .5; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+
+/* ---------- Entradas y reveals ---------- */
+.enter {
+  opacity: 0; transform: translateY(22px);
+  animation: enter .75s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes enter { to { opacity: 1; transform: none; } }
+
+[data-reveal] {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity .65s ease, transform .65s ease;
+}
+[data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .enter, [data-reveal] { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+  .cinta-track { animation: none; }
+  .fab::before { animation: none; }
+}
+
+/* ---------- GLightbox: título con la tipografía display ---------- */
+.glightbox-clean .gslide-title { font-family: var(--font-display) !important; }
